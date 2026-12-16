@@ -278,7 +278,7 @@
   --display:"Cormorant Garamond",var(--serif);
   --pad:clamp(20px,5vw,64px);
   --maxw:1180px;
-  --section:clamp(84px,11vw,150px);
+  --section:clamp(66px,7.6vw,112px);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -335,14 +335,14 @@ ul{margin:0;padding:0;list-style:none}
 }
 .eyebrow::before{content:"";width:clamp(26px,4vw,52px);height:1px;background:var(--gold);flex:none}
 .cover h1{
-  font-size:clamp(62px,8.2vw,118px);
-  font-weight:300;letter-spacing:.16em;line-height:.98;
-  margin:0 0 0 -.06em;
+  font-size:clamp(56px,8.6vw,116px);
+  font-weight:300;letter-spacing:.14em;line-height:.98;
+  margin:0 0 0 -.06em;white-space:nowrap;
 }
 .cover__sub{
-  font-family:var(--display);font-size:clamp(12px,1.25vw,15px);
-  letter-spacing:.46em;text-transform:uppercase;color:var(--muted);
-  margin-top:clamp(12px,1.8vw,18px);
+  font-family:var(--display);font-size:clamp(11px,1.15vw,14px);
+  letter-spacing:.34em;text-transform:uppercase;color:var(--muted);
+  margin-top:clamp(12px,1.8vw,18px);white-space:nowrap;
 }
 .cover__line{
   font-family:var(--serif);font-size:clamp(15px,1.6vw,18px);font-weight:300;line-height:1.95;
@@ -361,6 +361,7 @@ ul{margin:0;padding:0;list-style:none}
 
 /* ---------- section furniture ---------- */
 .sec{padding:var(--section) 0}
+section[id]{scroll-margin-top:82px}
 .sec--tight{padding-top:clamp(56px,7vw,90px)}
 .sec-head{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,4vw,60px);align-items:start;margin-bottom:clamp(38px,5vw,68px)}
 .sec-head__no{
