@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://wonki0226-glitch.github.io/izakaya-midori/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://wonki0226-glitch.github.io/izakaya-midori/assets/images/ocean-night.jpg</image:loc>
+      <image:title>이자카야 미도리 오션뷰 홀</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wonki0226-glitch.github.io/izakaya-midori/assets/images/sashimi.jpg</image:loc>
+      <image:title>미도리 사시미와 사케</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://wonki0226-glitch.github.io/izakaya-midori/assets/images/private-room.jpg</image:loc>
+      <image:title>미도리 프라이빗 룸</image:title>
+    </image:image>
+  </url>
+</urlset>
