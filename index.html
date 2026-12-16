@@ -419,7 +419,7 @@ section[id]{scroll-margin-top:82px}
 .strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 11px;font-size:11px;letter-spacing:.14em;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.58))}
 
 /* ---------- menu ---------- */
-.menu{display:grid;grid-template-columns:1fr;gap:clamp(30px,4vw,56px)}
+.menu{display:grid;grid-template-columns:1fr;gap:clamp(38px,4.4vw,56px)}
 @media(min-width:900px){.menu{grid-template-columns:.82fr 1.18fr;gap:clamp(40px,6vw,90px);align-items:start}}
 .menu__aside{position:sticky;top:96px;align-self:start}
 .menu__aside .note{margin-top:22px;max-width:34ch;line-height:1.9}
@@ -454,6 +454,10 @@ section[id]{scroll-margin-top:82px}
 .hours th{font-family:var(--sans);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:500;width:38%}
 .hours td{font-family:var(--serif);font-size:15.5px}
 .hours td em{font-style:normal;color:var(--accent)}
+@media(max-width:560px){
+  .hours th{display:block;width:auto;padding:14px 0 0;border-bottom:0}
+  .hours td{display:block;padding:3px 0 14px;border-bottom:1px solid var(--line)}
+}
 .addr{font-family:var(--serif);font-size:clamp(16px,1.8vw,18.5px);line-height:1.9;font-weight:400}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .btn{
