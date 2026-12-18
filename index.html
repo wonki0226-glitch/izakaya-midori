@@ -455,12 +455,13 @@ section[id]{scroll-margin-top:82px}
 /* ---------- menu ---------- */
 .menu{display:grid;grid-template-columns:1fr;gap:clamp(38px,4.4vw,56px)}
 @media(min-width:900px){.menu{grid-template-columns:.82fr 1.18fr;gap:clamp(40px,6vw,90px);align-items:start}}
-.menu__aside{position:sticky;top:96px;align-self:start}
+.menu__aside{align-self:start}
+@media(min-width:900px){.menu__aside{position:sticky;top:96px}}
 .menu__aside .note{margin-top:22px;max-width:34ch;line-height:1.9}
 .dishes{border-top:1px solid var(--ink)}
 .dishes h3{
   font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
-  padding:26px 0 8px;font-weight:700;
+  padding:26px 0 8px;
 }
 .dish{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .dish__n{font-family:var(--sans);font-size:clamp(15.5px,1.7vw,18px);font-weight:600;letter-spacing:-0.02em}
