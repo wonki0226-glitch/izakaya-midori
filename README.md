@@ -14,6 +14,10 @@
 | `index.html` | 사이트 본문. 스타일·스크립트·구조화 데이터(JSON-LD) 포함 |
 | `assets/images/` | 매장 사진 (JPEG 최적화) 및 OG 이미지 |
 | `assets/images/showcase/` | 메인 풀스크린 쇼케이스용 대표 메뉴 4종 (WebP 1200px, 알파 마스크) 및 썸네일 |
+| `assets/images/space/` | 공간 섹션 사진 6장 (WebP): 오션뷰 룸 야경·낮, 프라이빗 룸, 단체석, 홀 복도·입구 |
+| `assets/images/yacht/` | 요트투어 섹션 갤러리 3장과 영상 포스터 (WebP) |
+| `assets/yacht-tour.mp4` | 요트투어 영상 (1920×1080, H.264 High, 18.8초, 무음, CRF 20 / 8.3Mbps, 19.6MB, faststart) |
+| `assets/yacht-tour-720.mp4` | 모바일(≤760px)용 요트투어 영상 (1280×720, 4.7Mbps, 11MB) |
 | `robots.txt` | 크롤러 허용 + 사이트맵 위치 |
 | `sitemap.xml` | 검색엔진용 사이트맵 (이미지 포함) |
 | `favicon.svg` | 파비콘 |
