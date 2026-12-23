@@ -13,6 +13,7 @@
 |---|---|
 | `index.html` | 사이트 본문. 스타일·스크립트·구조화 데이터(JSON-LD) 포함 |
 | `assets/images/` | 매장 사진 (JPEG 최적화) 및 OG 이미지 |
+| `assets/images/showcase/` | 메인 풀스크린 쇼케이스용 대표 메뉴 4종 (WebP 1200px, 알파 마스크) 및 썸네일 |
 | `robots.txt` | 크롤러 허용 + 사이트맵 위치 |
 | `sitemap.xml` | 검색엔진용 사이트맵 (이미지 포함) |
 | `favicon.svg` | 파비콘 |
