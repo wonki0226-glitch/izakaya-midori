@@ -1239,7 +1239,7 @@ section[id]{scroll-margin-top:82px}
           <p class="yacht__cap"><span>On the sea</span>여수 바다 위,<br>한 시간의 무료 항해</p>
           <div class="yacht__ctrl">
             <span class="yacht__state" id="yachtState" aria-live="off">재생 중</span>
-            <button class="yacht__toggle" id="yachtToggle" type="button" aria-label="요트 영상 일시정지" aria-pressed="false">
+            <button class="yacht__toggle" id="yachtToggle" type="button" aria-label="요트 영상 일시정지">
               <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
               <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg>
             </button>
@@ -1612,7 +1612,6 @@ section[id]{scroll-margin-top:82px}
       var playing=!yv.paused && !yv.ended;
       if(yToggle){
         yToggle.classList.toggle('is-paused',!playing);
-        yToggle.setAttribute('aria-pressed',playing?'false':'true');
         yToggle.setAttribute('aria-label',playing?'요트 영상 일시정지':'요트 영상 재생');
       }
       if(yState) yState.textContent=playing?'재생 중':'일시정지';
