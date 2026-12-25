@@ -322,7 +322,7 @@
   --section:clamp(66px,7.6vw,112px);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
   margin:0;background:var(--paper);color:var(--ink);
   font-family:var(--sans);font-size:clamp(15px,1.05vw,16px);line-height:1.78;
@@ -879,160 +879,19 @@ section[id]{scroll-margin-top:82px}
 .ftr__biz span{display:inline-block;margin-right:14px}
 .ftr__copy{margin-top:16px;font-size:10.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(247,244,238,.34)}
 
-/* ---------- motion layer: bold slide flood, dish choreography, scroll drop ---------- */
-.scroll-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:130;pointer-events:none}
-.scroll-prog i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold),var(--accent) 58%,#d9a45c);transform:scaleX(0);transform-origin:0 50%;will-change:transform;opacity:.96;box-shadow:0 0 14px rgba(156,59,46,.55)}
-.hdr.is-scrolled{box-shadow:0 10px 30px -14px rgba(25,23,20,.22)}
-
-/* hero: bold palette per slide (flood tone, glow, giant word) */
-.showcase{--dir:1}
-.showcase[data-dir="prev"]{--dir:-1}
-.showcase[data-slide="0"]{--sc-flood:#2a7f99;--sc-flood-hi:#86dcee;--sc-glow:rgba(120,215,240,.9);--sc-word:#4d92b8}
-.showcase[data-slide="1"]{--sc-flood:#8e2338;--sc-flood-hi:#ff93a4;--sc-glow:rgba(255,115,140,.9);--sc-word:#a63e56}
-.showcase[data-slide="2"]{--sc-flood:#1a6e4e;--sc-flood-hi:#84e6b8;--sc-glow:rgba(115,235,175,.9);--sc-word:#437d5d}
-.showcase[data-slide="3"]{--sc-flood:#b3561a;--sc-flood-hi:#ffc580;--sc-glow:rgba(255,178,98,.9);--sc-word:#994b20}
-
-.sc-bg{transform:scale(calc(1 + var(--sp,0)*.16));transform-origin:50% 42%;will-change:transform}
-.sc-bg__layer{transition:opacity 1.05s cubic-bezier(.22,1,.36,1)}
-.sc-bg__layer::before{transform:scale(.6);opacity:0;transition:transform 1.5s cubic-bezier(.22,1,.36,1),opacity 1s ease}
-.sc-bg__layer.is-active::before{transform:scale(1);opacity:1}
-.sc-bg__layer[data-i="0"]{background:radial-gradient(46% 44% at 18% 82%,rgba(106,158,190,.22),rgba(0,0,0,0) 72%),radial-gradient(44% 42% at 84% 16%,rgba(216,191,146,.08),rgba(0,0,0,0) 70%),#21313c}
-.sc-bg__layer[data-i="1"]{background:radial-gradient(46% 44% at 18% 82%,rgba(150,52,68,.26),rgba(0,0,0,0) 72%),radial-gradient(44% 42% at 84% 16%,rgba(226,177,166,.08),rgba(0,0,0,0) 70%),#38151c}
-.sc-bg__layer[data-i="2"]{background:radial-gradient(46% 44% at 18% 82%,rgba(76,138,108,.26),rgba(0,0,0,0) 72%),radial-gradient(44% 42% at 84% 16%,rgba(203,213,166,.08),rgba(0,0,0,0) 70%),#1c3025}
-.sc-bg__layer[data-i="3"]{background:radial-gradient(46% 44% at 18% 82%,rgba(196,98,44,.26),rgba(0,0,0,0) 72%),radial-gradient(44% 42% at 84% 16%,rgba(231,170,99,.08),rgba(0,0,0,0) 70%),#321c12}
-.showcase{--sc-ox:51%;--sc-oy:46%}
-@media (max-width:760px){.showcase{--sc-ox:50%;--sc-oy:34%}}
-/* full-bleed circular color wipe: opaque-rich mood tone washes over the whole hero */
-.sc-flood{
-  position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
-  background:radial-gradient(circle at var(--sc-ox) var(--sc-oy),var(--sc-flood-hi) 0%,var(--sc-flood) 44%,var(--sc-flood) 100%);
-  clip-path:circle(0% at var(--sc-ox) var(--sc-oy));
-  will-change:clip-path,opacity;
-}
-.sc-ripple{
-  position:absolute;left:var(--sc-ox);top:var(--sc-oy);z-index:4;
-  width:min(70vw,900px);aspect-ratio:1;border-radius:50%;
-  border:3px solid var(--sc-flood-hi);opacity:0;transform:translate(-50%,-50%) scale(.2);
-  pointer-events:none;will-change:transform,opacity;
-}
-
-/* hero: giant background word bold sweep */
-.sc-word{
-  opacity:0;
-  transform:translate(-50%,-50%) translate3d(calc(var(--dir) * clamp(84px,14vw,180px)),10%,0) skewX(calc(var(--dir) * -6deg)) scale(1.1);
-  transition:transform 1.05s cubic-bezier(.16,1,.3,1),opacity .5s ease,color .9s ease;
-}
-.sc-word.is-active{opacity:1;transform:translate(-50%,-50%) translate3d(0,0,0) skewX(0deg) scale(1)}
-.sc-word.is-out{opacity:0;transform:translate(-50%,-50%) translate3d(calc(var(--dir) * -1 * clamp(120px,22vw,320px)),-6%,0) skewX(calc(var(--dir) * 6deg)) scale(1.05);transition-duration:.8s,.42s,.9s}
-
-/* hero: dramatic dish sweep + spring overshoot (WAAPI drives motion; CSS holds resting poses) */
-.sc-shot{
-  opacity:0;transition:none;will-change:transform,opacity;
-  transform:translate3d(calc(var(--dir) * 46%),0,0) rotate(calc(var(--dir) * 26deg)) scale(.72);
-}
-.sc-shot.is-active{opacity:1;transform:none}
-.sc-shot.is-out{opacity:0;transform:translate3d(calc(var(--dir) * -64%),6%,0) rotate(calc(var(--dir) * -30deg)) scale(.66)}
-
-/* hero: copy staggered entrance (eyebrow -> title -> desc -> price -> CTA) */
-.sc-copy{opacity:0;transform:none;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility 0s linear .2s}
-.sc-copy.is-active{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s ease,visibility 0s}
-.sc-copy > *{opacity:0;transform:translate3d(0,26px,0);transition:opacity .4s ease,transform .62s cubic-bezier(.16,1,.3,1)}
-.sc-copy.is-active > *{opacity:1;transform:none}
-.sc-copy.is-active > :nth-child(1){transition-delay:70ms}
-.sc-copy.is-active > :nth-child(2){transition-delay:140ms}
-.sc-copy.is-active > :nth-child(3){transition-delay:220ms}
-.sc-copy.is-active > :nth-child(4){transition-delay:300ms}
-.sc-copy.is-active > :nth-child(5){transition-delay:390ms}
-.sc-copy:not(.is-active) > *{transition-delay:0s}
-
-/* hero: scroll-linked plate drop & hand-off into 01 */
-.sc-halo{transform:translate(-50%,-50%) translate3d(0,calc(var(--sp,0)*60px),0) scale(calc(1 + var(--sp,0)*.2))}
-.sc-words-in{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none;will-change:transform;
-  transform:translate3d(calc(var(--sp,0)*-220px),calc(var(--sp,0)*-110px),0) skewX(calc(var(--sp,0)*-6deg)) scale(calc(1 + var(--sp,0)*.22));
-}
-.sc-media{
-  transform:translate(-50%,-50%) translate3d(calc(var(--sp,0)*10vw),calc(var(--sp,0)*54vh),0) rotate(calc(var(--sp,0)*28deg)) scale(calc(1 - var(--sp,0)*.48));
-  will-change:transform;
-}
-.sc-content{transform:translate3d(0,calc(var(--sp,0)*-96px),0);opacity:calc(1 - var(--sp,0)*2.1)}
-.sc-ctrl,.sc-thumbs,.sc-scroll{opacity:calc(1 - var(--sp,0)*1.4)}
-@media (max-width:760px){
-  .sc-words-in{transform:translate3d(calc(var(--sp,0)*-64vw),calc(var(--sp,0)*-80px),0) skewX(calc(var(--sp,0)*-7deg)) scale(calc(1 + var(--sp,0)*.28))}
-  .sc-media{transform:translate(-50%,-50%) translate3d(calc(var(--sp,0)*14vw),calc(var(--sp,0)*56vh),0) rotate(calc(var(--sp,0)*26deg)) scale(calc(1 - var(--sp,0)*.46))}
-  .sc-content{transform:translate3d(0,calc(var(--sp,0)*-56px),0);opacity:calc(1 - var(--sp,0)*2.3)}
-}
-
-/* scroll drift on section headings & photo cards (desktop + mobile, motion allowed) */
-@media (prefers-reduced-motion:no-preference){
-  .sec-head{transform:translate3d(0,calc(var(--pp,0)*30px),0);will-change:transform}
-  .gal img,.strip img,.yacht-gal .shot img{transform:translate3d(0,calc(var(--pp,0)*-4%),0) scale(calc(1.14 + var(--pp,0)*.03));transition:transform .35s cubic-bezier(.2,.7,.3,1)}
-  .gal figure:hover img,.strip figure:hover img,.yacht-gal figure:hover img{transform:scale(1.06)}
-}
-
-/* tactile micro-interactions + glowing active thumb ring */
-.btn,.btn--yacht,.sc-cta,.sc-arrow,.sc-thumb{touch-action:manipulation}
-.btn{transition:background .3s ease,color .3s ease,border-color .3s ease,transform .28s cubic-bezier(.22,1,.36,1)}
-.btn--yacht{transition:background .25s ease,color .25s ease,transform .28s cubic-bezier(.22,1,.36,1)}
-.btn:active,.btn--yacht:active,.sc-cta:active{transform:scale(.97)}
-.sc-thumb:active{transform:scale(.96)}
-.sc-thumb.is-active{opacity:1;transform:scale(1.16);box-shadow:0 0 0 2px var(--sc-bg),0 0 0 4px var(--sc-accent),0 12px 28px rgba(0,0,0,.42)}
-.sc-thumb.is-active:active{transform:scale(1.08)}
-.sc-thumb.is-active::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--sc-glow);pointer-events:none;animation:thumbPulse 1.7s cubic-bezier(.2,.7,.3,1) infinite}
-@keyframes thumbPulse{0%{transform:scale(.96);opacity:.9}70%,100%{transform:scale(1.42);opacity:0}}
-@media (hover:hover) and (pointer:fine){
-  .gal figure,.strip figure,.yacht-gal figure{transition:transform .65s cubic-bezier(.22,1,.36,1),box-shadow .65s ease}
-  .gal figure:hover,.strip figure:hover{transform:translateY(-4px);box-shadow:0 22px 38px -24px rgba(19,22,26,.42)}
-  .yacht-gal figure:hover{transform:translateY(-4px);box-shadow:0 24px 40px -22px rgba(0,0,0,.75)}
-  .dish{position:relative}
-  .dish::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .55s cubic-bezier(.22,1,.36,1);pointer-events:none}
-  .dish:hover::after{transform:scaleX(1)}
-}
-@media (prefers-reduced-motion:reduce){
-  .scroll-prog,.sc-flood,.sc-ripple{display:none}
-  .sc-bg{transform:none}
-  .sc-bg__layer{transition:opacity .3s ease}
-  .sc-bg__layer::before{transform:none;opacity:1;transition:none}
-  .sc-halo{transform:translate(-50%,-50%)}
-  .sc-words-in{transform:none}
-  .sc-media{transform:translate(-50%,-50%)}
-  .sc-content{transform:none;opacity:1}
-  .sc-ctrl,.sc-thumbs,.sc-scroll{opacity:1}
-  .sc-shot{opacity:0;transform:none;transition:none}
-  .sc-shot.is-active{opacity:1;transform:none}
-  .sc-shot.is-out{opacity:0;transform:none}
-  .sc-word{transform:translate(-50%,-50%);transition:none}
-  .sc-word.is-active{opacity:1;transform:translate(-50%,-50%)}
-  .sc-word.is-out{opacity:0;transform:translate(-50%,-50%)}
-  .sc-copy{transition:none}
-  .sc-copy > *{opacity:1;transform:none;transition:none}
-  .sec-head{transform:none}
-  .gal img,.strip img,.yacht-gal .shot img{transform:none;transition:none}
-  .sc-thumb.is-active{transform:none}
-  .sc-thumb.is-active::after{animation:none;display:none}
-  .btn,.btn--yacht,.gal figure,.strip figure,.yacht-gal figure,.dish::after{transition:none}
-  .btn:active,.btn--yacht:active,.sc-cta:active,.sc-thumb:active,.sc-thumb.is-active:active{transform:none}
-  .gal figure:hover,.strip figure:hover,.yacht-gal figure:hover{transform:none;box-shadow:none}
-}
-
-/* ---------- reveal: snappy card arrival ---------- */
+/* ---------- reveal ---------- */
 .no-js .reveal{opacity:1}
-.js .reveal{opacity:0;transform:translateY(36px) scale(.95);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity 1s cubic-bezier(.2,.7,.3,1),transform 1s cubic-bezier(.2,.7,.3,1)}
 .js .reveal.is-in{opacity:1;transform:none}
-.js .strip figure.reveal:nth-child(1){transform:translate3d(-44px,30px,0) rotate(-2.2deg) scale(.9)}
-.js .strip figure.reveal:nth-child(2){transform:translate3d(0,34px,0) rotate(1.6deg) scale(.9)}
-.js .strip figure.reveal:nth-child(3){transform:translate3d(44px,30px,0) rotate(2.2deg) scale(.9)}
-.js .strip figure.reveal.is-in{transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .reveal{opacity:1;transform:none;transition:none}
-  .js .strip figure.reveal{transform:none}
-  .gal img,.strip img{transition:none}
+  .gal img{transition:none}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
-<div class="scroll-prog" aria-hidden="true"><i id="scrollProg"></i></div>
 
 <header class="hdr" id="hdr">
   <a class="brand" href="#top" aria-label="이자카야 미도리 홈"><b>미도리</b><em>IZAKAYA MIDORI</em></a>
@@ -1055,20 +914,16 @@ section[id]{scroll-margin-top:82px}
       <div class="sc-bg__layer" data-i="1"></div>
       <div class="sc-bg__layer" data-i="2"></div>
       <div class="sc-bg__layer" data-i="3"></div>
-      <div class="sc-flood"></div>
-      <span class="sc-ripple"></span>
     </div>
 
     <div class="sc-stage" aria-hidden="true">
       <div class="sc-halo"></div>
       <div class="sc-ring"></div>
       <div class="sc-words">
-        <div class="sc-words-in">
-          <span class="sc-word is-active" data-i="0">SASHIMI.</span>
-          <span class="sc-word" data-i="1">BANGEO.</span>
-          <span class="sc-word" data-i="2">SUSHI.</span>
-          <span class="sc-word" data-i="3">YAKITORI.</span>
-        </div>
+        <span class="sc-word is-active" data-i="0">SASHIMI.</span>
+        <span class="sc-word" data-i="1">BANGEO.</span>
+        <span class="sc-word" data-i="2">SUSHI.</span>
+        <span class="sc-word" data-i="3">YAKITORI.</span>
       </div>
       <div class="sc-parallax">
         <div class="sc-media">
@@ -1207,8 +1062,8 @@ section[id]{scroll-margin-top:82px}
           <figcaption><b>06</b>홀 · 입구</figcaption>
         </figure>
       </div>
-      <div class="space-info">
-        <div class="space-info__item reveal">
+      <div class="space-info reveal">
+        <div class="space-info__item">
           <span class="space-info__no">01</span>
           <h3>홀 · 오션뷰 창가석</h3>
           <p>2인 이상 이용 가능하며, 창가석은 3인까지입니다. 4인 이상은 룸 이용을 권장합니다.</p>
@@ -1217,7 +1072,7 @@ section[id]{scroll-margin-top:82px}
             <li>19:00 이후 예약은 랜덤 배정 (창가 희망 시 유선 확인)</li>
           </ul>
         </div>
-        <div class="space-info__item reveal">
+        <div class="space-info__item">
           <span class="space-info__no">02</span>
           <h3>프라이빗 룸 · 6실</h3>
           <p>1·4번룸 3~5인 · 2·3번룸 4~6인 · 5·6번룸 2~4인(오션뷰 아님). 같은 크기 두 룸 중 한 곳으로 현장 배정됩니다.</p>
@@ -1226,7 +1081,7 @@ section[id]{scroll-margin-top:82px}
             <li>외부 음식·흡연 불가, 생일 케이크는 가능</li>
           </ul>
         </div>
-        <div class="space-info__item reveal">
+        <div class="space-info__item">
           <span class="space-info__no">03</span>
           <h3>단체석 · 7~18인</h3>
           <p>7~18인 단체 전용석. 예약 인원이 미달하면 일반석으로 변경될 수 있습니다.</p>
@@ -1270,89 +1125,89 @@ section[id]{scroll-margin-top:82px}
           <p class="note">가격과 메뉴는 매장 사정에 따라 달라질 수 있습니다. 전체 메뉴와 그날의 입고는 매장에서 확인해 주세요. 표시된 조리 시간은 준비에 시간이 걸리는 메뉴의 안내입니다.</p>
           <p class="note">미도리오마카세는 1인 49,000원·8코스로, 사시미 · 야키토리 2pc · 스시 4p · 매콤중화풍 해산물볶음 · 수제안심카츠 · 민물장어 양념구이 · 전복해물뚝배기 · 아포가토 순서로 나오며 약 2시간 걸립니다. 4인 이상 예약 시 반슈니시키 200ml 1병을 서비스합니다.</p>
         </aside>
-        <div class="dishes">
-          <h3 class="reveal">스시 · 사시미</h3>
-          <div class="dish reveal">
+        <div class="dishes reveal">
+          <h3>스시 · 사시미</h3>
+          <div class="dish">
             <div class="dish__n">미도리스시SET<span class="tag">Best</span><small>연어 · 광어 · 참돔 · 참치 · 한치 · 초새우 · 제철 사시미</small></div>
             <div class="dish__p">26,900</div>
           </div>
-          <div class="dish reveal">
+          <div class="dish">
             <div class="dish__n">미도리스페셜 미니<small>혼술 안주나 둘이 가볍게 나누기 좋은 구성</small></div>
             <div class="dish__p">34,900</div>
           </div>
-          <div class="dish reveal">
+          <div class="dish">
             <div class="dish__n">미도리스페셜 2–3인</div>
             <div class="dish__p">49,000</div>
           </div>
-          <div class="dish reveal">
+          <div class="dish">
             <div class="dish__n">미도리스페셜 3–4인</div>
             <div class="dish__p">79,000</div>
           </div>
-          <div class="dish reveal">
+          <div class="dish">
             <div class="dish__n">미도리오합SET<span class="tag">Best</span><small>단새우 · 우니 · 가리비관자 · 네기도로 · 안키모</small></div>
             <div class="dish__p">59,000</div>
           </div>
-          <div class="dish reveal">
+          <div class="dish">
             <div class="dish__n">대방어<span class="tag">제철</span></div>
             <div class="dish__p">50,000</div>
           </div>
-          <div class="dish reveal">
+          <div class="dish">
             <div class="dish__n">참치 3종<small>참다랑어 뱃살 · 황새치 적신 · 눈다랑어 가마도로</small></div>
             <div class="dish__p">35,000</div>
           </div>
-          <div class="dish reveal">
+          <div class="dish">
             <div class="dish__n">회무침&소면<small>날치알과 깻잎에 싸서</small></div>
             <div class="dish__p">35,000</div>
           </div>
-          <div class="dish reveal">
+          <div class="dish">
             <div class="dish__n">연어사시미</div>
             <div class="dish__p">30,000</div>
           </div>
 
-          <h3 class="reveal">오마카세 · 구이</h3>
-          <div class="dish reveal">
+          <h3>오마카세 · 구이</h3>
+          <div class="dish">
             <div class="dish__n">미도리오마카세<small>1인 8코스 · 약 2시간 소요 · 4인 이상 예약 시 반슈니시키 200ml 1병 서비스</small></div>
             <div class="dish__p">49,000</div>
           </div>
-          <div class="dish reveal">
+          <div class="dish">
             <div class="dish__n">주방장 랜덤 모둠세트 (야키토리 6PC)<span class="tag">Best</span><small>조리 30분 이상</small></div>
             <div class="dish__p">19,000</div>
           </div>
-          <div class="dish reveal">
+          <div class="dish">
             <div class="dish__n">후토마끼<small>조리 40분 이상 소요</small></div>
             <div class="dish__p">23,000</div>
           </div>
-          <div class="dish reveal">
+          <div class="dish">
             <div class="dish__n">메로구이<small>조리 40분 이상 · 메로 스테이크</small></div>
             <div class="dish__p">25,000</div>
           </div>
-          <div class="dish reveal">
+          <div class="dish">
             <div class="dish__n">시사모구이 (열빙어)<small>조리 30분 이상</small></div>
             <div class="dish__p">15,000</div>
           </div>
-          <div class="dish reveal">
+          <div class="dish">
             <div class="dish__n">와규타다끼<small>겉만 살짝 구워낸 소고기 · 20분 이상</small></div>
             <div class="dish__p">30,000</div>
           </div>
 
-          <h3 class="reveal">한 잔</h3>
-          <div class="dish dish--sub reveal">
+          <h3>한 잔</h3>
+          <div class="dish dish--sub">
             <div class="dish__n">미도리하이볼<small>멜론과 레몬의 상큼달콤한 하이볼</small></div>
             <div class="dish__p">9,000</div>
           </div>
-          <div class="dish dish--sub reveal">
+          <div class="dish dish--sub">
             <div class="dish__n">얼그레이 하이볼</div>
             <div class="dish__p">9,000</div>
           </div>
-          <div class="dish dish--sub reveal">
+          <div class="dish dish--sub">
             <div class="dish__n">산토리 하이볼<small>부드럽고 깔끔한 위스키 하이볼</small></div>
             <div class="dish__p">9,000</div>
           </div>
-          <div class="dish dish--sub reveal">
+          <div class="dish dish--sub">
             <div class="dish__n">히레사케도쿠리<small>태운 복어 지느러미를 넣고 데운 사케 (200ml)</small></div>
             <div class="dish__p">25,000</div>
           </div>
-          <div class="dish dish--sub reveal">
+          <div class="dish dish--sub">
             <div class="dish__n">이달의 사케 · 사쿠라준마이 720ml<small>15.5%</small></div>
             <div class="dish__p">49,000</div>
           </div>
@@ -1395,11 +1250,11 @@ section[id]{scroll-margin-top:82px}
     </div>
 
     <div class="wrap">
-      <div class="yacht__stats">
-        <div class="yacht__stat reveal"><b>1시간</b><span>회차당 1시간 소요 · 1시간 정시 단위</span></div>
-        <div class="yacht__stat reveal"><b>30명</b><span>하루 선착순 30명 한정</span></div>
-        <div class="yacht__stat reveal"><b>1일 전</b><span>최소 1일 전 네이버 예약 필수</span></div>
-        <div class="yacht__stat reveal"><b>화요일</b><span>매주 화요일 정기휴무 · 운항 불가</span></div>
+      <div class="yacht__stats reveal">
+        <div class="yacht__stat"><b>1시간</b><span>회차당 1시간 소요 · 1시간 정시 단위</span></div>
+        <div class="yacht__stat"><b>30명</b><span>하루 선착순 30명 한정</span></div>
+        <div class="yacht__stat"><b>1일 전</b><span>최소 1일 전 네이버 예약 필수</span></div>
+        <div class="yacht__stat"><b>화요일</b><span>매주 화요일 정기휴무 · 운항 불가</span></div>
       </div>
 
       <div class="yacht__body">
@@ -1463,21 +1318,21 @@ section[id]{scroll-margin-top:82px}
         </div>
       </div>
 
-      <div class="yacht__gallery">
-        <div class="yacht__gal-head reveal">
+      <div class="yacht__gallery reveal">
+        <div class="yacht__gal-head">
           <span class="yacht__eyebrow">On the water</span>
           <span>01 — 03</span>
         </div>
         <div class="yacht-gal">
-          <figure class="yg-a reveal">
+          <figure class="yg-a">
             <div class="shot"><img src="assets/images/yacht/yacht-gallery-1.webp" width="1500" height="1000" loading="lazy" decoding="async" alt="여수 바다를 항해하는 미도리 요트와 물보라"></div>
             <figcaption><b>01</b>여수 바다를 가르는 요트<em>Sailing, Yeosu</em></figcaption>
           </figure>
-          <figure class="yg-b reveal">
+          <figure class="yg-b">
             <div class="shot"><img src="assets/images/yacht/yacht-gallery-2.webp" width="1280" height="720" loading="lazy" decoding="async" alt="뱃머리를 정면에서 바라본 미도리 요트와 탑승객"></div>
             <figcaption><b>02</b>뱃머리에서 본 항해<em>Bow view</em></figcaption>
           </figure>
-          <figure class="yg-c reveal">
+          <figure class="yg-c">
             <div class="shot"><img src="assets/images/yacht/yacht-gallery-3.webp" width="1280" height="720" loading="lazy" decoding="async" alt="여수 바다 위를 미끄러지듯 지나는 미도리 요트 전경"></div>
             <figcaption><b>03</b>바다 위 한 척의 요트<em>Open sea</em></figcaption>
           </figure>
@@ -1555,40 +1410,40 @@ section[id]{scroll-margin-top:82px}
           <span class="kicker">FAQ</span>
         </div>
       </div>
-      <div class="faq">
-        <details open class="reveal">
+      <div class="faq reveal">
+        <details open>
           <summary><span class="q">Q1</span>영업시간과 휴무일이 어떻게 되나요?<span class="ico" aria-hidden="true"></span></summary>
           <div class="a">수요일부터 월요일까지 15:00에 열어 다음 날 새벽 02:00까지 운영하며, 라스트오더는 01:30입니다. 매주 화요일은 정기휴무입니다.</div>
         </details>
-        <details class="reveal">
+        <details>
           <summary><span class="q">Q2</span>예약은 어떻게 하나요?<span class="ico" aria-hidden="true"></span></summary>
           <div class="a">네이버 예약, 캐치테이블, 카카오톡 예약하기, 당근 비즈프로필 '이자카야미도리'에서 온라인으로 예약할 수 있습니다. 온라인 예약 가능 시간은 15:00~19:00이며, 그 밖의 시간과 단체 예약은 매장 전화 0507-1379-3182로 문의해 주세요. 네이버 예약에는 '[좌석예약] 요트투어권 무료 증정' 상품이 따로 있어, 좌석 예약과 함께 요트 탑승권을 신청할 수 있습니다.</div>
         </details>
-        <details class="reveal">
+        <details>
           <summary><span class="q">Q3</span>주차할 수 있나요?<span class="ico" aria-hidden="true"></span></summary>
           <div class="a">네, 포레나여수웅천디아일랜드 건물(한화 디아일랜드) 1층 상가 전용 주차장을 최대 3시간 무료로 이용할 수 있습니다. 방문 시 차량번호를 말씀해 주세요. 매장은 A동 2층 245·246·247호에 있습니다.</div>
         </details>
-        <details class="reveal">
+        <details>
           <summary><span class="q">Q4</span>프라이빗 룸이나 단체석이 있나요?<span class="ico" aria-hidden="true"></span></summary>
           <div class="a">홀 오션뷰 창가석과 프라이빗 룸 6실, 7~18인 단체석을 운영합니다. 창가석은 2~3인용으로 4인 이상은 룸 이용을 권장하며, 15:00~18:00 예약분에 한해 지정할 수 있습니다(19:00 이후는 랜덤 배정). 룸은 1·4번룸 3~5인, 2·3번룸 4~6인, 5·6번룸 2~4인(오션뷰 아님)이고 같은 크기 두 룸 중 한 곳으로 현장 배정됩니다. 룸과 단체석은 최대 3시간 이용할 수 있으며, 외부 음식·흡연은 불가하고 생일 케이크는 가능합니다.</div>
         </details>
-        <details class="reveal">
+        <details>
           <summary><span class="q">Q5</span>요트투어는 어떻게 이용하나요?<span class="ico" aria-hidden="true"></span></summary>
           <div class="a">미도리 요트투어는 별도 사업체가 아니라 미도리 매장 예약 고객 전용 무료 이벤트입니다. 네이버 예약으로 최소 1일 전에 예약하면 좌석 예약에 요트 탑승권이 포함되며(하루 선착순 30명 한정), 요트 투어만을 목적으로 한 예약은 받지 않습니다. 매장 방문 시간으로 예약하면 확인 후 탑승 시간을 문자로 안내합니다. 운항 시간은 동절기(12~2월) 13:00~16:00 네 타임, 3월부터 13:00~19:00이며 1시간 정시 단위로 회차당 1시간 소요됩니다. 매주 화요일은 운항하지 않습니다.</div>
         </details>
-        <details class="reveal">
+        <details>
           <summary><span class="q">Q6</span>예약금이 있나요?<span class="ico" aria-hidden="true"></span></summary>
           <div class="a">예약 시 1인 10,000원의 예약금이 있으며, 예약금은 추후 음식값에서 차감 후 결제됩니다. 채널마다 조건이 다를 수 있으니 예약 화면의 안내를 확인해 주세요.</div>
         </details>
-        <details class="reveal">
+        <details>
           <summary><span class="q">Q7</span>오션뷰 자리에서 식사할 수 있나요?<span class="ico" aria-hidden="true"></span></summary>
           <div class="a">네, 통창으로 여수 웅천 마리나가 보이는 오션뷰 창가석과 오션뷰 룸을 운영합니다. 창가석은 2~3인용으로 15:00~18:00 예약분에 한해 지정할 수 있고 19:00 이후에는 랜덤 배정됩니다. 원하시는 자리가 있으면 예약 시 말씀해 주세요.</div>
         </details>
-        <details class="reveal">
+        <details>
           <summary><span class="q">Q8</span>여수 술집·여수 이자카야 중 미도리의 차별점은 무엇인가요?<span class="ico" aria-hidden="true"></span></summary>
           <div class="a">여수 웅천 마리나를 바로 앞에 둔 오션뷰 이자카야로, 수요일부터 월요일까지 15:00~02:00(라스트오더 01:30, 화요일 휴무) 엽니다. 홀 오션뷰 창가석, 프라이빗 룸 6실, 7~18인 단체석을 따로 운영하고, 1인 49,000원 8코스 미도리오마카세(4인 이상 예약 시 반슈니시키 200ml 1병 서비스)와 제철 대방어, 사시미, 미도리스시SET, 수제 야키토리SET를 냅니다. 최소 1일 전 네이버 예약 고객에게는 매장이 직접 운영하는 1시간 요트투어를 무료로 제공합니다(하루 선착순 30명, 동절기 12~2월 13:00~16:00, 3월부터 13:00~19:00, 화요일 휴무).</div>
         </details>
-        <details class="reveal">
+        <details>
           <summary><span class="q">Q9</span>여수 데이트나 회식 장소로 예약하려면 어떻게 하나요?<span class="ico" aria-hidden="true"></span></summary>
           <div class="a">네이버 예약, 카카오톡 예약하기, 캐치테이블, 당근 비즈프로필 '이자카야미도리'에서 온라인 예약이 가능하며, 온라인 예약 가능 시간은 15:00~19:00입니다. 20시 이후나 7~18인 단체 이용은 매장 전화 0507-1379-3182로 문의해 주세요.</div>
         </details>
@@ -1626,50 +1481,11 @@ section[id]{scroll-margin-top:82px}
 <script>
 (function(){
   var d=document;
-  var root=d.documentElement;
-  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var one=function(s,c){return (c||d).querySelector(s);};
-  var all=function(s,c){return Array.prototype.slice.call((c||d).querySelectorAll(s));};
-
-  /* ---------- reveal: safe visual state + stagger + cleanup ---------- */
-  var revealEls=all('.reveal');
-  var shown=typeof WeakSet==='function'?new WeakSet():null;
-  var isShown=function(el){ return shown?shown.has(el):el.getAttribute('data-rv')==='1'; };
-  var markShown=function(el){ if(shown) shown.add(el); else el.setAttribute('data-rv','1'); };
-
-  function showEl(el,delay,clean){
-    if(!el||isShown(el)) return;
-    markShown(el);
-    if(delay) el.style.transitionDelay=delay+'ms';
-    el.classList.add('is-in');
-    if(clean!==false){
-      setTimeout(function(){
-        el.classList.remove('reveal','is-in');
-        el.style.transitionDelay='';
-      },1150+(delay||0));
-    }
-  }
-  function revealInView(){
-    for(var i=0;i<revealEls.length;i++){
-      var el=revealEls[i];
-      if(isShown(el)) continue;
-      var r=el.getBoundingClientRect();
-      if(r.top < window.innerHeight-12 && r.bottom>0) showEl(el,0);
-    }
-  }
-  function revealAll(){ for(var i=0;i<revealEls.length;i++) showEl(revealEls[i],0); }
-
-  window.addEventListener('error',revealAll);
-  window.addEventListener('unhandledrejection',revealAll);
-  window.addEventListener('hashchange',function(){ setTimeout(revealInView,60); setTimeout(revealInView,650); setTimeout(revealInView,1400); });
-  window.addEventListener('load',revealInView);
-  setTimeout(revealInView,1500);
-
-  root.classList.remove('no-js');
+  d.documentElement.classList.remove('no-js');
+  d.documentElement.classList.add('js');
 
   var hdr=d.getElementById('hdr');
-  var sc=one('.showcase');
-  var prog=d.getElementById('scrollProg');
+  var sc=d.querySelector('.showcase');
 
   /* header: light over showcase, paper after */
   var onScroll=function(){
@@ -1678,138 +1494,36 @@ section[id]{scroll-margin-top:82px}
     hdr.classList.toggle('is-scrolled', !over);
   };
   onScroll();
-
-  /* rAF-throttled scroll: header, progress bar, hero parallax + scroll drop, section drift */
-  var driftEls = reduce ? [] : all('.sec-head, .gal img, .strip img, .yacht-gal .shot img');
-  var ticking=false, lastSp=-1;
-  function scrollFrame(){
-    ticking=false;
-    onScroll();
-    var sy=window.scrollY||window.pageYOffset||0;
-    if(prog){
-      var dh=root.scrollHeight-window.innerHeight;
-      var pr=dh>0?Math.min(1,Math.max(0,sy/dh)):0;
-      prog.style.transform='scaleX('+pr.toFixed(4)+')';
-    }
-    if(sc&&!reduce){
-      var h=sc.offsetHeight||1;
-      var sp=Math.min(1,Math.max(0,sy/h));
-      if(Math.abs(sp-lastSp)>0.0004||(sp===0&&lastSp!==0)||(sp===1&&lastSp!==1)){
-        lastSp=sp;
-        sc.style.setProperty('--sp',sp.toFixed(4));
-      }
-    }
-    if(driftEls.length){
-      var vh=window.innerHeight||1;
-      for(var di=0;di<driftEls.length;di++){
-        var el=driftEls[di];
-        if(el.getClientRects().length===0) continue;
-        var r=el.getBoundingClientRect();
-        if(r.bottom<-160||r.top>vh+160) continue;
-        var c=r.top+r.height/2;
-        var pp=(vh/2-c)/(vh/2+r.height/2);
-        if(pp>1) pp=1; if(pp<-1) pp=-1;
-        el.style.setProperty('--pp',pp.toFixed(3));
-      }
-    }
-  }
-  function onScrollRaf(){ if(!ticking){ ticking=true; requestAnimationFrame(scrollFrame); } }
-  window.addEventListener('scroll',onScrollRaf,{passive:true});
-  window.addEventListener('resize',onScrollRaf,{passive:true});
-  window.addEventListener('load',onScrollRaf);
-  scrollFrame();
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll,{passive:true});
 
   /* reveal on scroll */
-  if(revealEls.length){
-    if(!reduce && 'IntersectionObserver' in window){
-      root.classList.add('js');
-      var batch=typeof WeakMap==='function'?new WeakMap():null;
-      var nextDelay=function(el){
-        var p=el.parentElement||d.body;
-        var now=(window.performance&&performance.now)?performance.now():Date.now();
-        var b=batch?batch.get(p):null;
-        if(!b||now-b.t>170){ b={t:now,n:0}; if(batch) batch.set(p,b); }
-        var delay=Math.min(b.n,7)*75;
-        b.n++; b.t=now;
-        return delay;
-      };
-      var io=new IntersectionObserver(function(entries){
-        entries.forEach(function(e){
-          if(!e.isIntersecting) return;
-          io.unobserve(e.target);
-          showEl(e.target,nextDelay(e.target));
-        });
-      },{rootMargin:'0px 0px -10% 0px',threshold:0.06});
-      revealEls.forEach(function(el){io.observe(el);});
-      revealInView();
-    } else {
-      for(var ri=0;ri<revealEls.length;ri++) showEl(revealEls[ri],0,false);
-    }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}
+      });
+    },{rootMargin:'0px 0px -12% 0px',threshold:0.08});
+    d.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  } else {
+    d.querySelectorAll('.reveal').forEach(function(el){el.classList.add('is-in');});
   }
 
   /* showcase carousel */
   if(sc){
-    var slides=all('.sc-shot',sc);
-    var words=all('.sc-word',sc);
-    var copies=all('.sc-copy',sc);
-    var thumbs=all('.sc-thumb',sc);
-    var bars=all('.sc-bar',sc);
-    var bgs=all('.sc-bg__layer',sc);
-    var flood=one('.sc-flood',sc);
-    var ripple=one('.sc-ripple',sc);
+    var slides=[].slice.call(sc.querySelectorAll('.sc-shot'));
+    var words=[].slice.call(sc.querySelectorAll('.sc-word'));
+    var copies=[].slice.call(sc.querySelectorAll('.sc-copy'));
+    var thumbs=[].slice.call(sc.querySelectorAll('.sc-thumb'));
+    var bars=[].slice.call(sc.querySelectorAll('.sc-bar'));
+    var bgs=[].slice.call(sc.querySelectorAll('.sc-bg__layer'));
     var countEl=sc.querySelector('.sc-count b');
     var total=slides.length, idx=0, prev=0;
     var pad=function(n){return (n<10?'0':'')+n;};
-    var shotAnims=[], floodAnim=null, rippleAnim=null;
-    var killAnim=function(a){ if(a){ try{a.cancel();}catch(err){} } };
-    var smallMQ=window.matchMedia?window.matchMedia('(max-width:760px)'):null;
 
-    function playBold(dir){
-      /* 1) full-bleed circular color wave washes the whole hero in the new slide's mood tone */
-      var ox=(smallMQ&&smallMQ.matches)?'50% 34%':'51% 46%';
-      if(flood&&flood.animate){
-        killAnim(floodAnim);
-        floodAnim=flood.animate([
-          {clipPath:'circle(0% at '+ox+')',opacity:1,offset:0},
-          {clipPath:'circle(135% at '+ox+')',opacity:.97,offset:.56},
-          {clipPath:'circle(175% at '+ox+')',opacity:0,offset:1}
-        ],{duration:1250,easing:'cubic-bezier(.2,.85,.25,1)'});
-      }
-      if(ripple&&ripple.animate){
-        killAnim(rippleAnim);
-        rippleAnim=ripple.animate([
-          {transform:'translate(-50%,-50%) scale(.12)',opacity:.95,offset:0},
-          {transform:'translate(-50%,-50%) scale(2.8)',opacity:0,offset:1}
-        ],{duration:900,easing:'cubic-bezier(.16,.8,.2,1)'});
-      }
-      /* 2) center dish: outgoing sweeps off with spin & shrink, incoming springs in from the other side */
-      slides.forEach(function(el,i){
-        killAnim(shotAnims[i]); shotAnims[i]=null;
-        if(!el.animate) return;
-        if(i===idx){
-          shotAnims[i]=el.animate([
-            {transform:'translate3d('+(dir*-72)+'%,7%,0) rotate('+(dir*-32)+'deg) scale(.62)',opacity:0,offset:0},
-            {transform:'translate3d('+(dir*-14)+'%,2%,0) rotate('+(dir*-10)+'deg) scale(.84)',opacity:1,offset:.3},
-            {transform:'translate3d('+(dir*5)+'%,0,0) rotate('+(dir*5)+'deg) scale(1.07)',opacity:1,offset:.7},
-            {transform:'translate3d(0,0,0) rotate(0deg) scale(1)',opacity:1,offset:1}
-          ],{duration:1150,easing:'cubic-bezier(.22,.86,.24,1)'});
-        } else if(i===prev){
-          shotAnims[i]=el.animate([
-            {transform:'translate3d(0,0,0) rotate(0deg) scale(1)',opacity:1,offset:0},
-            {transform:'translate3d('+(dir*-28)+'%,3%,0) rotate('+(dir*-12)+'deg) scale(.88)',opacity:.85,offset:.38},
-            {transform:'translate3d('+(dir*-64)+'%,6%,0) rotate('+(dir*-30)+'deg) scale(.66)',opacity:0,offset:1}
-          ],{duration:640,easing:'cubic-bezier(.5,0,.85,.45)'});
-        }
-      });
-    }
-
-    function go(raw){
-      var n=((raw%total)+total)%total;
+    function go(n){
+      n=((n%total)+total)%total;
       if(n===idx) return;
-      var dir=raw>idx?1:-1;
-      sc.setAttribute('data-dir',dir<0?'prev':'next');
-      /* commit the new direction's resting transforms before class swap so reversal enters correctly */
-      void sc.offsetWidth;
       prev=idx; idx=n;
       sc.setAttribute('data-slide',idx);
       slides.forEach(function(el,i){
@@ -1835,7 +1549,6 @@ section[id]{scroll-margin-top:82px}
       bars.forEach(function(el,i){el.classList.toggle('is-active',i===idx);});
       bgs.forEach(function(el,i){el.classList.toggle('is-active',i===idx);});
       if(countEl) countEl.textContent=pad(idx+1);
-      if(!reduce) playBold(dir);
     }
 
     sc.querySelector('.sc-prev').addEventListener('click',function(){go(idx-1);});
@@ -1867,7 +1580,7 @@ section[id]{scroll-margin-top:82px}
     },{passive:true});
 
     /* subtle pointer parallax (fine pointers only) */
-    if(!reduce && window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    if(window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
       var raf=null, mx=0, my=0;
       var apply=function(){
         raf=null;
@@ -1893,7 +1606,7 @@ section[id]{scroll-margin-top:82px}
     var yProg=d.getElementById('yachtProg');
     var yState=d.getElementById('yachtState');
     var yLoaded=false, yPausedByUser=false;
-    var yReduced=reduce;
+    var yReduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     var ySync=function(){
       var playing=!yv.paused && !yv.ended;
